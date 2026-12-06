@@ -1,0 +1,13 @@
+# Paste this into Container Station when creating the application.
+# Replace <Your/Timezone> with an IANA time zone name, for example Area/Location.
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    environment:
+      TZ: '<Your/Timezone>'
+    ports:
+      - '3001:3001'
+    volumes:
+      - /share/Container/uptime-kuma/data:/app/data
